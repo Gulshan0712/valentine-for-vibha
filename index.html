@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Question for You ❤️</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to top, #ffdde1, #ee9ca7);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Instagram Story Style Container */
+        .container {
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Opening fade */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Falling hearts */
+        .heart {
+            position: fixed;
+            top: -10px;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+
+        /* Cursor */
+        .cursor {
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        h1 {
+            color: #d63384;
+            white-space: pre-line;
+        }
+
+        img {
+            width: 260px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            margin: 20px 0;
+            transition: opacity 0.4s ease;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        #yesBtn { background: #28a745; color: white; }
+        #noBtn { background: #dc3545; color: white; position: absolute; }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: 0;
+            animation: confettiFall 3s linear forwards;
+        }
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Final glowing text */
+        .glow {
+            font-size: 28px;
+            color: white;
+            text-shadow:
+                    0 0 10px #ff4d6d,
+                    0 0 20px #ff4d6d,
+                    0 0 40px #ff4d6d;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container fade-in">
+
+    <h1 id="question">VIBHA... ❤️</h1>
+
+    <img id="image" src="GULSHAN.png">
+
+    <div>
+        <button id="yesBtn" onclick="sheSaidYes()">Yes! ❤️</button>
+        <button id="noBtn" onmouseover="moveButton()">No 💔</button>
+    </div>
+
+</div>
+
+<audio id="music" src="all_of_me.mp3"></audio>
+
+<script>
+    const preloadImage = new Image();
+    preloadImage.src = "SEE_YOU.png";
+    /* Opening slow message */
+    window.onload = () => {
+        setTimeout(() => {
+            typeMessage(
+                `They say love is like a puzzle, and I finally found my missing piece-YOU!❤️\n
+                 Will you complete my heart and be mine forever? ❤️🌹`,
+                "question", 60);
+        }, 1500);
+    };
+
+    /* Move NO button */
+    function moveButton() {
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 60);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    /* Falling hearts */
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random()*100+"vw";
+        heart.style.animationDuration = (Math.random()*3+3)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    }, 300);
+
+    /* Typing animation */
+    function typeMessage(text, id, speed=60){
+        let i=0;
+        const el=document.getElementById(id);
+
+        function type(){
+            if(i<text.length){
+                el.innerHTML=text.substring(0,i+1)+'<span class="cursor">|</span>';
+                i++;
+                setTimeout(type,speed);
+            } else {
+                el.innerHTML=text;
+            }
+        }
+        type();
+    }
+
+    /* Confetti */
+    function createConfetti(){
+        const colors=["#ff4d6d","#ffd166","#06d6a0","#118ab2"];
+        for(let i=0;i<120;i++){
+            let c=document.createElement("div");
+            c.className="confetti";
+            c.style.left=Math.random()*100+"vw";
+            c.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+            document.body.appendChild(c);
+            setTimeout(()=>c.remove(),3000);
+        }
+    }
+
+    /* YES click */
+    function sheSaidYes(){
+
+        document.getElementById("music").play();
+
+        const img = document.getElementById("image");
+        img.style.opacity = "0";
+
+        setTimeout(() => {
+            img.src = "SEE_YOU.png";
+            img.style.opacity = "1";
+        }, 200);
+
+        yesBtn.style.display="none";
+        noBtn.style.display="none";
+
+        createConfetti();
+
+        typeMessage(
+            `No matter how many times we fight, I am never going to stop loving you.I will never give up on us.
+ I will love you forever, I want to spend my today tommorow, my entire life with you. \n
+            See you on the 14th Feb MY LOVE ❤️
+My kuchi muchi MY BABY🥰
+`,
+            "question",55);
+
+        setTimeout(()=>{
+            document.getElementById("question").innerHTML =
+                `<div class="glow">I LOVE YOU VIBHA ❤️</div>`;
+        },5000);
+    }
+</script>
+
+</body>
+</html>
